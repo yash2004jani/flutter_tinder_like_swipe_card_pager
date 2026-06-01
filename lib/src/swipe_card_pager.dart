@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 import 'swipe_card_controller.dart';
 import 'swipe_direction.dart';
 
-/// A function that builds a card for a given index.
 typedef CardBuilder = Widget Function(BuildContext context, int index);
-
-/// A function that builds an overlay for a card based on swipe progress.
 typedef OverlayBuilder = Widget Function(
   BuildContext context,
   int index,
@@ -15,36 +12,16 @@ typedef OverlayBuilder = Widget Function(
   double progress,
 );
 
-/// A Tinder-like swipe card pager.
 class SwipeCardPager extends StatefulWidget {
-  /// Total number of cards.
   final int itemCount;
-
-  /// Builder for cards.
   final CardBuilder cardBuilder;
-
-  /// Optional builder for overlays that appear during swiping.
   final OverlayBuilder? overlayBuilder;
-
-  /// Controller for programmatic swiping and undo.
   final SwipeCardController? controller;
-
-  /// Callback when a card is swiped.
   final void Function(int index, SwipeDirection direction)? onSwipe;
-
-  /// Callback when all cards are finished.
   final VoidCallback? onEnd;
-
-  /// Distance required to trigger a swipe (0.0 to 1.0 of screen dimension).
   final double swipeThreshold;
-
-  /// Duration of the swipe animation.
   final Duration animationDuration;
-
-  /// Number of cards to pre-render in the stack.
   final int stackSize;
-
-  /// Padding for the cards.
   final EdgeInsetsGeometry padding;
 
   const SwipeCardPager({
@@ -315,10 +292,6 @@ class _SwipeCardPagerState extends State<SwipeCardPager>
       );
     }
 
-    if (cards.isEmpty && widget.onEnd != null) {
-      // Potentially show something when empty? For now just empty stack.
-    }
-
     return cards;
   }
 
@@ -348,7 +321,6 @@ class _SwipeCardPagerState extends State<SwipeCardPager>
   }
 
   Widget _buildBackgroundCard(int index) {
-    // Basic layering effect
     double offset = (index - _currentIndex) * 10.0;
     double scale = 1.0 - (index - _currentIndex) * 0.05;
 
